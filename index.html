@@ -3,139 +3,201 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Matt's Studio | Portfolio</title>
+  <title>Matt's Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      background-color: #0f0f11;
-      color: #f4f4f5;
-      line-height: 1.6;
-    }
-
-    /* Pinned Top Header */
-    .navbar {
-      position: sticky;
-      top: 0;
-      z-index: 1000;
-      background-color: rgba(15, 15, 17, 0.85);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid #27272a;
-    }
-    .nav-content {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 1rem 2rem;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #ffffff;
+      color: #111111;
+      line-height: 1.5;
+      min-height: 100vh;
       display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }.logo { display: flex; align-items: center; gap: 10px; }
-.logo img { height: 28px; }
-    .logo {
+      flex-direction: column;
+    }
+
+    /* Framed Dark Hero Banner */
+    .hero-wrapper {
+      padding: 1rem;
+    }
+    .hero-box {
+      background-color: #c92222;
       color: #ffffff;
-      font-weight: 700;
-      text-decoration: none;
-      font-size: 1.1rem;
+      min-height: 50vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 4rem 2rem;
     }
-    .nav-links a {
-      color: #a1a1aa;
-      text-decoration: none;
-      margin-left: 1.5rem;
-      font-size: 0.95rem;
-      transition: color 0.2s;
+    .hero-title {
+      font-family: 'Archivo Black', sans-serif;
+      font-style: regular;
+      font-size: clamp(3rem, 8vw, 6.2rem);
+      letter-spacing: -0.03em;
+      line-height: 1.05;
+      margin-bottom: 1rem;
     }
-    .nav-links a:hover { color: #ffffff; }
+    .live-clock {
+      font-size: 0.9rem;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+      color: #ffffff;
+      font-variant-numeric: tabular-nums;
+    }
 
-    /* Main Content Container */
-    .container {
-      max-width: 900px;
-      margin: 0 auto;
-      padding: 0 2rem 2rem;
+    /* 3-Column Project Gallery */
+    .projects-section {
+      padding: 1.5rem 4rem 4rem;
+      scroll-margin-top: 4rem;
     }
-    header {
-      padding: 4rem 0 3rem;
-      border-bottom: 1px solid #27272a;
-    }
-    h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
-    .subtitle { color: #a1a1aa; font-size: 1.2rem; }
-
-    /* Project Grid */
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.5rem;
-      margin: 3rem 0;
-      scroll-margin-top: 5rem;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2.5rem;
     }
-    .card {
-      background: #18181b;
-      border: 1px solid #27272a;
-      border-radius: 12px;
-      padding: 1.5rem;
+    @media (max-width: 850px) {
+      .grid { grid-template-columns: 1fr; }
+      .projects-section { padding: 1.5rem 1rem 3rem; }
     }
-    .card h3 { margin-bottom: 0.5rem; color: #ffffff; }
-    .card p { color: #a1a1aa; font-size: 0.95rem; }
+    .project-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+    }
+    .project-thumb {
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      background-color: #f4f4f5;
+      overflow: hidden;
+      margin-bottom: 0.75rem;
+    }
+    .project-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.35s ease;
+    }
+    .project-card:hover .project-thumb img {
+      transform: scale(1.03);
+    }
+    .project-title {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 0.25rem;
+    }
+    .project-desc {
+      font-size: 0.9rem;
+      color: #52525b;
+    }
 
+    /* About Section */
+    .about-section {
+      max-width: 720px;
+      margin: 2rem auto 4rem;
+      padding: 3rem 1.5rem 0;
+      border-top: 1px solid #e4e4e7;
+      text-align: center;
+      scroll-margin-top: 4rem;
+    }
+    .about-section h2 {
+      font-size: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+    .about-section p {
+      color: #3f3f46;
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+    }
     .btn {
       display: inline-block;
-      margin-top: 1.5rem;
       padding: 0.75rem 1.5rem;
-      background: #ffffff;
-      color: #09090b;
+      background: #121212;
+      color: #ffffff;
       text-decoration: none;
-      border-radius: 8px;
       font-weight: 600;
-    }
-    footer {
-      margin-top: 4rem;
-      padding-top: 2rem;
-      border-top: 1px solid #27272a;
-      color: #71717a;
-      font-size: 0.9rem;
+      font-size: 0.95rem;
     }
   </style>
 </head>
 <body>
 
-  <nav class="navbar">
-    <div class="nav-content">
-      <a href="#" class="logo">
-        <img src="M LOGO WHITE.png" alt="Logo"> Matt's Studio
-      </a>
-      <div class="nav-links">
-        <a href="#work">Work</a>
-        <a href="mailto:hello@example.com">Contact</a>
-      </div>
-    </div>
-  </nav>
+  <div id="shared-header"></div>
 
-  <div class="container">
-    <header>
-      <h1>Matt's Studio</h1>
-      <p class="subtitle">Hi! I'm Matt, a practising Graphic Designer currently interested in opportunities for more experience</p>
-      <a href="mailto:hello@example.com" class="btn">Get in Touch</a>
-    </header>
-
-    <section class="grid" id="work">
-      <div class="card">
-        <h3>Project One</h3>
-        <p>A brief description of what you built, designed, or achieved here.</p>
-      </div>
-      <div class="card">
-        <h3>Project Two</h3>
-        <p>Highlight your role, the tools you used, and the final outcome.</p>
-      </div>
-      <div class="card">
-        <h3>Project Three</h3>
-        <p>Add links, case studies, or media showcasing your best work.</p>
-      </div>
+  <div class="hero-wrapper">
+    <section class="hero-box">
+      <h1 class="hero-title">Matt’s Studio</h1>
+      <div class="live-clock" id="live-clock">Saturday November 28 | 4:16:53:81 AM</div>
     </section>
-
-    <footer>
-      <p>&copy; 2026 Matt's Studio. All rights reserved.</p>
-    </footer>
   </div>
+
+  <section class="projects-section" id="projects">
+    <div class="grid">
+      <a href="ProjectOne.html" class="project-card">
+        <div class="project-thumb">
+          <img src="project1.jpg" alt="Project One">
+        </div>
+        <h3 class="project-title">Project One</h3>
+        <p class="project-desc">Brand identity &amp; editorial layout</p>
+      </a>
+
+      <a href="ProjectTwo.html" class="project-card">
+        <div class="project-thumb">
+          <img src="project2.jpg" alt="Project Two">
+        </div>
+        <h3 class="project-title">Project Two</h3>
+        <p class="project-desc">Poster series &amp; typography</p>
+      </a>
+
+      <a href="ProjectThree.html" class="project-card">
+        <div class="project-thumb">
+          <img src="project3.jpg" alt="Project Three">
+        </div>
+        <h3 class="project-title">Project Three</h3>
+        <p class="project-desc">Visual system &amp; packaging</p>
+      </a>
+    </div>
+  </section>
+
+  <section class="about-section" id="about">
+    <h2>About</h2>
+    <p>Hi! I'm Matt, a practising Graphic Designer currently interested in opportunities for more experience.</p>
+    <a href="mailto:matthewlewis0605@gmail.com" class="btn">Get in Touch</a>
+  </section>
+
+  <div id="shared-footer"></div>
+  <script src="layout.js"></script>
+
+  <script>
+    function updateClock() {
+      const now = new Date();
+      const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+      const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+      
+      const dayName = days[now.getDay()];
+      const monthName = months[now.getMonth()];
+      const dateNum = now.getDate();
+
+      let hours = now.getHours();
+      const ampm = hours >= 12 ? 'PM' : 'AM';
+      hours = hours % 12 || 12;
+
+      const minutes = String(now.getMinutes()).padStart(2, '0');
+      const seconds = String(now.getSeconds()).padStart(2, '0');
+      const centiseconds = String(Math.floor(now.getMilliseconds() / 10)).padStart(2, '0');
+
+      document.getElementById('live-clock').textContent =
+        `${dayName} ${monthName} ${dateNum} | ${hours}:${minutes}:${seconds}:${centiseconds} ${ampm}`;
+    }
+    setInterval(updateClock, 30);
+    updateClock();
+  </script>
 
 </body>
 </html>
