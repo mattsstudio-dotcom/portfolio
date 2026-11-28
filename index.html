@@ -1,1 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matt's Studio | Portfolio</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #0f0f11;
+      color: #f4f4f5;
+      line-height: 1.6;
+      padding: 2rem;
+    }
+    .container { max-width: 900px; margin: 0 auto; }
+    header { padding: 4rem 0 3rem; border-bottom: 1px solid #27272a; }
+    h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
+    .subtitle { color: #a1a1aa; font-size: 1.2rem; }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin: 3rem 0;
+    }
+    .card {
+      background: #18181b;
+      border: 1px solid #27272a;
+      border-radius: 12px;
+      padding: 1.5rem;
+    }
+    .card h3 { margin-bottom: 0.5rem; color: #ffffff; }
+    .card p { color: #a1a1aa; font-size: 0.95rem; }
+    .btn {
+      display: inline-block;
+      margin-top: 1.5rem;
+      padding: 0.75rem 1.5rem;
+      background: #ffffff;
+      color: #09090b;
+      text-decoration: none;
+      border-radius: 8px;
+      font-weight: 600;
+    }
+    footer { margin-top: 4rem; color: #71717a; font-size: 0.9rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <h1>Matt's Studio</h1>
+      <p class="subtitle">Designer, Creator &amp; Developer based in the UK.</p>
+      <a href="mailto:hello@example.com" class="btn">Get in Touch</a>
+    </header>
 
+    <section class="grid">
+      <div class="card">
+        <h3>Project One</h3>
+        <p>A brief description of what you built, designed, or achieved here.</p>
+      </div>
+      <div class="card">
+        <h3>Project Two</h3>
+        <p>Highlight your role, the tools you used, and the final outcome.</p>
+      </div>
+      <div class="card">
+        <h3>Project Three</h3>
+        <p>Add links, case studies, or media showcasing your best work.</p>
+      </div>
+    </section>
+
+    <footer>
+      <p>&copy; 2026 Matt's Studio. All rights reserved.</p>
+    </footer>
+  </div>
+</body>
+</html>
