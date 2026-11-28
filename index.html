@@ -6,22 +6,67 @@
   <title>Matt's Studio | Portfolio</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       background-color: #0f0f11;
       color: #f4f4f5;
       line-height: 1.6;
-      padding: 2rem;
     }
-    .container { max-width: 900px; margin: 0 auto; }
-    header { padding: 4rem 0 3rem; border-bottom: 1px solid #27272a; }
+
+    /* Pinned Top Header */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background-color: rgba(15, 15, 17, 0.85);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid #27272a;
+    }
+    .nav-content {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 1rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }.logo { display: flex; align-items: center; gap: 10px; }
+.logo img { height: 28px; }
+    .logo {
+      color: #ffffff;
+      font-weight: 700;
+      text-decoration: none;
+      font-size: 1.1rem;
+    }
+    .nav-links a {
+      color: #a1a1aa;
+      text-decoration: none;
+      margin-left: 1.5rem;
+      font-size: 0.95rem;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: #ffffff; }
+
+    /* Main Content Container */
+    .container {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 2rem 2rem;
+    }
+    header {
+      padding: 4rem 0 3rem;
+      border-bottom: 1px solid #27272a;
+    }
     h1 { font-size: 2.5rem; margin-bottom: 0.5rem; }
     .subtitle { color: #a1a1aa; font-size: 1.2rem; }
+
+    /* Project Grid */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
       gap: 1.5rem;
       margin: 3rem 0;
+      scroll-margin-top: 5rem;
     }
     .card {
       background: #18181b;
@@ -31,6 +76,7 @@
     }
     .card h3 { margin-bottom: 0.5rem; color: #ffffff; }
     .card p { color: #a1a1aa; font-size: 0.95rem; }
+
     .btn {
       display: inline-block;
       margin-top: 1.5rem;
@@ -41,18 +87,37 @@
       border-radius: 8px;
       font-weight: 600;
     }
-    footer { margin-top: 4rem; color: #71717a; font-size: 0.9rem; }
+    footer {
+      margin-top: 4rem;
+      padding-top: 2rem;
+      border-top: 1px solid #27272a;
+      color: #71717a;
+      font-size: 0.9rem;
+    }
   </style>
 </head>
 <body>
+
+  <nav class="navbar">
+    <div class="nav-content">
+      <a href="#" class="logo">
+        <img src="M LOGO WHITE.png" alt="Logo"> Matt's Studio
+      </a>
+      <div class="nav-links">
+        <a href="#work">Work</a>
+        <a href="mailto:hello@example.com">Contact</a>
+      </div>
+    </div>
+  </nav>
+
   <div class="container">
     <header>
       <h1>Matt's Studio</h1>
-      <p class="subtitle">Hi! Im Matt, a practising Graphic Designer currently interesting in opportunities for more experience</p>
+      <p class="subtitle">Hi! I'm Matt, a practising Graphic Designer currently interested in opportunities for more experience</p>
       <a href="mailto:hello@example.com" class="btn">Get in Touch</a>
     </header>
 
-    <section class="grid">
+    <section class="grid" id="work">
       <div class="card">
         <h3>Project One</h3>
         <p>A brief description of what you built, designed, or achieved here.</p>
@@ -71,5 +136,6 @@
       <p>&copy; 2026 Matt's Studio. All rights reserved.</p>
     </footer>
   </div>
+
 </body>
 </html>
