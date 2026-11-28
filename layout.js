@@ -122,7 +122,7 @@ if (footerTarget) {
       <div class="footer-info">
         <h2 class="footer-heading">Don’t be a stranger!</h2>
         <p class="footer-sub">Get in touch</p>
-        <p class="footer-email">Enquiries: <a href="mailto:matthewlewis0605@gmail.com">matthewlewis0605@gmail.com</a></p>
+        <p class="footer-email"><a href="index.html#about">Send a message &rarr;</a></p>
       </div>
       <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="footer-social" aria-label="Instagram">
         <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">

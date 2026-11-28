@@ -124,6 +124,47 @@
       font-weight: 600;
       font-size: 0.95rem;
     }
+
+    /* Embedded Contact Form */
+   .contact-form {
+      max-width: 480px;
+      margin: 1.5rem auto 0;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      text-align: left;
+    }
+    .contact-form input,
+    .contact-form textarea {
+      width: 100%;
+      padding: 0.75rem 0.9rem;
+      border: 1px solid #d4d4d8;
+      font-family: inherit;
+      font-size: 0.95rem;
+      color: #111111;
+      background-color: #ffffff;
+      border-radius: 0;
+      transition: border-color 0.2s;
+    }
+    .contact-form input:focus,
+    .contact-form textarea:focus {
+      outline: none;
+      border-color: #111111;
+    }
+    .contact-form textarea {
+      min-height: 120px;
+      resize: vertical;
+    }
+    .contact-form button {
+      border: none;
+      cursor: pointer;
+      align-self: flex-start;
+      transition: opacity 0.2s;
+    }
+    .contact-form button:hover {
+      opacity: 0.85;
+    }
+
   </style>
 </head>
 <body>
@@ -168,8 +209,21 @@
   <section class="about-section" id="about">
     <h2>About</h2>
     <p>Hi! I'm Matt, a practising Graphic Designer currently interested in opportunities for more experience.</p>
-    <a href="mailto:matthewlewis0605@gmail.com" class="btn">Get in Touch</a>
+
+    <form action="https://web3forms.com" method="POST" class="contact-form">
+      <input type="hidden" name="access_key" value="211bad1b-4038-4978-a1ad-7416f2a03fc7">
+      <input type="hidden" name="subject" value="New Portfolio Enquiry — Matt's Studio">
+      <!-- Honeypot spam protection -->
+      <input type="checkbox" name="botcheck" style="display: none;">
+
+      <input type="text" name="name" placeholder="Your Name" required>
+      <input type="email" name="email" placeholder="Your Email" required>
+      <textarea name="message" placeholder="Tell me about your project or opportunity..." required></textarea>
+
+      <button type="submit" class="btn">Send Message</button>
+    </form>
   </section>
+
 
   <div id="shared-footer"></div>
   <script src="layout.js"></script>
