@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Project Four — Matt's Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Instrument+Sans:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #ffffff;
+      color: #111111;
+      line-height: 1.5;
+      min-height: 100vh;
+    }
+
+    /* Project Case Study Layout */
+    .project-detail {
+      margin-left: 260px;
+      max-width: 1100px;
+      padding: 3rem 4rem 4rem;
+    }
+    .back-link {
+      display: inline-block;
+      color: #52525b;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      margin-bottom: 2rem;
+    }
+    .back-link:hover { color: #111111; }
+    .project-header {
+      margin-bottom: 2.5rem;
+    }
+    .project-header h1 {
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+    .project-meta {
+      color: #52525b;
+      font-size: 1.05rem;
+      margin-bottom: 1.25rem;
+    }
+    .project-overview {
+      max-width: 680px;
+      color: #27272a;
+      font-size: 1.05rem;
+    }
+    .project-gallery {
+      display: flex;
+      flex-direction: column;
+      gap: 2rem;
+    }
+    .project-gallery img {
+      width: 100%;
+      height: auto;
+      display: block;
+      background-color: #f4f4f5;
+    }
+
+    /* Mobile / Narrow Screen Fallback */
+    @media (max-width: 768px) {
+      .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        align-items: center;
+        padding: 1.25rem 1.5rem;
+      }
+      .nav-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        margin-top: 0;
+        gap: 1rem;
+      }
+      .project-detail {
+        margin-left: 0;
+        padding: 2rem 1.5rem 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <script src="layout.js"></script>
+
+  <main class="project-detail">
+    <a href="index.html#work" class="back-link">&larr; Back to Projects</a>
+    
+    <header class="project-header">
+      <h1>Project Four</h1>
+      <p class="project-meta">Visual system &amp; packaging &bull; 2026</p>
+      <p class="project-overview">
+        Add your project brief, design process, and outcome notes here. Swap out the images below with high-res visuals from your project.
+      </p>
+    </header>
+
+    <div class="project-gallery">
+      <img src="project3.jpg" alt="Project Four Hero Visual">
+      <!-- Add more images for this project below -->
+      <!-- <img src="project3-detail1.jpg" alt="Project Four Detail"> -->
+    </div>
+  </main>
+
+</body>
+</html>

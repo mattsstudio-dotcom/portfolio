@@ -1,136 +1,228 @@
-// 1. Inject Shared Header & Footer Styles
-const sharedStyles = document.createElement('style');
-sharedStyles.textContent = `
-  /* Pinned Top Header */
-  .navbar {
-    position: sticky;
-    top: 0;
-    z-index: 1000;
-    background-color: #000000;
-    color: #ffffff;
-    width: 100%;
-  }
-  .nav-content {
-    padding: 0.9rem 1.5rem;
-    display: grid;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
-  }
-  .brand-text {
-    color: #ffffff;
-    font-weight: 600;
-    text-decoration: none;
-    font-size: 1.5rem;
-    justify-self: start;
-  }
-  .logo {
-    display: flex;
-    align-items: center;
-    justify-self: center;
-  }
-  .logo img {
-    height: 45px;
-    width: auto;
-    display: block;
-  }
-  .nav-links {
-    justify-self: end;
-  }
-  .nav-links a {
-    color: #ffffff;
-    text-decoration: none;
-    margin-left: 2rem;
-    font-size: 1.5rem;
-    font-weight: 500;
-    transition: opacity 0.2s;
-  }
-  .nav-links a:hover { opacity: 0.7; }
+(function () {
+  const SHARED_CONFIG = {
+    sidebarWidth: '260px',
+    logoWidth: '48px',
+    logoHeight: '48px',
+    mobileBreakpoint: '768px'
+  };
 
-  /* Bottom Contact Footer */
-  .site-footer {
-    background-color: #000000;
-    color: #ffffff;
-    width: 100%;
-    padding: 3.5rem 2.5rem 2.5rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    margin-top: auto;
-  }
-  .footer-heading {
-    font-size: 1.75rem;
-    font-weight: 700;
-    line-height: 1.2;
-    margin-bottom: 0.35rem;
-  }
-  .footer-sub {
-    font-size: 0.9rem;
-    font-weight: 600;
-    margin-bottom: 1.5rem;
-  }
-  .footer-email {
-    font-size: 0.9rem;
-    font-weight: 600;
-  }
-  .footer-email a {
-    color: #ffffff;
-    text-decoration: none;
-  }
-  .footer-email a:hover { text-decoration: underline; }
-  .footer-social {
-    color: #ffffff;
-    display: inline-flex;
-    transition: opacity 0.2s;
-  }
-  .footer-social:hover { opacity: 0.7; }
+  function injectSharedStyles() {
+    if (document.getElementById('shared-layout-styles')) return;
+    const style = document.createElement('style');
+    style.id = 'shared-layout-styles';
+    style.textContent = `
+      :root {
+        --shared-sidebar-width: ${SHARED_CONFIG.sidebarWidth};
+        --shared-logo-width: ${SHARED_CONFIG.logoWidth};
+        --shared-logo-height: ${SHARED_CONFIG.logoHeight};
+      }
 
-  @media (max-width: 600px) {
-    .site-footer {
-      padding: 2.5rem 1.5rem 2rem;
-    }
-    .footer-heading {
-      font-size: 1.45rem;
-    }
-  }
-`;
-document.head.appendChild(sharedStyles);
+      /* Fixed Left Sidebar */
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: var(--shared-sidebar-width);
+        height: 100vh;
+        background-color: #111111;
+        color: #ffffff;
+        padding: 2.5rem 2rem;
+        display: flex;
+        flex-direction: column;
+        justify-content: flex-start;
+        z-index: 200;
+      }
 
-// 2. Inject Header HTML
-const headerTarget = document.getElementById('shared-header');
-if (headerTarget) {
-  headerTarget.outerHTML = `
-    <nav class="navbar">
-      <div class="nav-content">
-        <a href="index.html" class="brand-text">Matt's Studio</a>
-        <a href="index.html" class="logo">
-          <img src="M LOGO WHITE.png" alt="Logo">
-        </a>
-        <div class="nav-links">
-          <a href="index.html#projects">Projects</a>
-          <a href="index.html#about">About</a>
+      .brand {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+
+      .brand > a:first-child {
+        display: block;
+        width: var(--shared-logo-width);
+        height: var(--shared-logo-height);
+        flex-shrink: 0;
+      }
+
+      .brand img {
+        width: var(--shared-logo-width);
+        height: var(--shared-logo-height);
+        object-fit: contain;
+        display: block;
+        flex-shrink: 0;
+      }
+
+      .site-name {
+        font-family: 'Instrument Sans', sans-serif;
+        font-size: 1.5rem;
+        font-weight: 700;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+        color: #ffffff;
+        text-decoration: none;
+        flex-shrink: 0;
+      }
+
+      .sidebar-description-link {
+        text-decoration: none;
+        display: block;
+        flex-shrink: 0;
+      }
+
+      .sidebar-description-link .sidebar-description {
+        color: #a3a3a3;
+        font-size: 0.875rem;
+        line-height: 1.5;
+        margin-top: 0.25rem;
+        max-width: 200px;
+        min-height: 3.9375rem;
+        transition: color 0.2s ease;
+      }
+
+      .sidebar-description-link:hover .sidebar-description,
+      .sidebar-description-link.is-active .sidebar-description {
+        color: #ffffff;
+      }
+
+      .nav-links {
+        display: flex;
+        flex-direction: column;
+        gap: 0.85rem;
+        margin-top: 4.5rem;
+        flex-shrink: 0;
+      }
+
+      .nav-links a {
+        color: #a3a3a3;
+        text-decoration: none;
+        font-size: 0.95rem;
+        font-weight: 500;
+        line-height: 1.4;
+        transition: color 0.2s ease;
+      }
+
+      .nav-links a:hover,
+      .nav-links a.is-active {
+        color: #ffffff;
+      }
+
+      @media (max-width: ${SHARED_CONFIG.mobileBreakpoint}) {
+        .sidebar {
+          position: static;
+          width: 100%;
+          height: auto;
+          flex-direction: row;
+          align-items: center;
+          padding: 1.25rem 1.5rem;
+        }
+
+        .nav-links {
+          flex-direction: row;
+          flex-wrap: wrap;
+          margin-top: 0;
+          gap: 1rem;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
+  function injectSidebar() {
+    injectSharedStyles();
+
+    if (!document.querySelector('.sidebar')) {
+      const sidebar = document.createElement('aside');
+      sidebar.className = 'sidebar';
+      sidebar.innerHTML = `
+        <div>
+          <div class="brand">
+            <a href="index.html">
+              <img src="M LOGO WHITE.png" alt="Matt's Studio Logo" width="48" height="48" decoding="async" />
+            </a>
+            <a href="index.html" class="site-name">Matt’s Studio</a>
+            <a href="About.html" class="sidebar-description-link">
+              <p class="sidebar-description">
+                Hi! I’m Matt, a practising Graphic Designer currently interested in opportunities for more experience.
+              </p>
+            </a>
+          </div>
+
+          <nav class="nav-links" aria-label="Primary Navigation">
+            <a href="index.html#work">Projects</a>
+            <a href="ProjectOne.html">Lunar Translations</a>
+            <a href="ProjectTwo.html">Apex Archives</a>
+            <a href="ProjectThree.html">Project Three</a>
+            <a href="ProjectFour.html">Project Four</a>
+            <a href="About.html">About</a>
+            <a href="index.html#contact">Contact</a>
+          </nav>
         </div>
-      </div>
-    </nav>
-  `;
-}
+      `;
 
-// 3. Inject Footer HTML
-const footerTarget = document.getElementById('shared-footer');
-if (footerTarget) {
-  footerTarget.outerHTML = `
-    <footer class="site-footer">
-      <div class="footer-info">
-        <h2 class="footer-heading">Don’t be a stranger!</h2>
-        <p class="footer-sub">Get in touch</p>
-        <p class="footer-email"><a href="index.html#about">Send a message &rarr;</a></p>
-      </div>
-      <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="footer-social" aria-label="Instagram">
-        <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-          <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
-          <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
-          <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
-        </svg>
-      </a>
-    </footer>
-  `;
-}
+      document.body.prepend(sidebar);
+    }
+
+    const normalizePage = (rawPath) => {
+      const clean = (rawPath || '')
+        .split('#')[0]
+        .split('?')[0]
+        .replace(/\/+$/, '')
+        .split('/')
+        .pop()
+        .toLowerCase()
+        .replace(/\.html$/, '');
+      return clean === '' || clean === 'index' ? 'index' : clean;
+    };
+
+    const currentPage = normalizePage(window.location.pathname);
+    const currentHash = (window.location.hash || '').toLowerCase();
+
+    const descLink = document.querySelector('.sidebar-description-link');
+    if (descLink) {
+      descLink.classList.toggle('is-active', currentPage === 'about');
+    }
+
+    const navAnchors = Array.from(document.querySelectorAll('.nav-links a'));
+    navAnchors.forEach((a) => {
+      a.classList.remove('is-active');
+      a.style.color = '';
+      a.style.fontWeight = '';
+    });
+
+    let matchedAnchor = null;
+
+    if (currentPage === 'index' && currentHash) {
+      matchedAnchor = navAnchors.find((a) => {
+        const href = (a.getAttribute('href') || '').toLowerCase();
+        return href.endsWith(currentHash);
+      });
+    }
+
+    if (!matchedAnchor) {
+      matchedAnchor =
+        navAnchors.find((a) => {
+          const href = a.getAttribute('href') || '';
+          const linkPage = normalizePage(href);
+          const hasHash = href.includes('#');
+          return linkPage === currentPage && !hasHash;
+        }) ||
+        navAnchors.find((a) => normalizePage(a.getAttribute('href') || '') === currentPage);
+    }
+
+    if (matchedAnchor) {
+      matchedAnchor.classList.add('is-active');
+      matchedAnchor.style.color = '#ffffff';
+      matchedAnchor.style.fontWeight = '600';
+    }
+
+    document.querySelectorAll('footer, .sidebar-footer, #shared-footer').forEach((el) => el.remove());
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', injectSidebar);
+  } else {
+    injectSidebar();
+  }
+})();

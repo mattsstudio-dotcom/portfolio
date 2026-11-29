@@ -3,253 +3,1010 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Matt's Studio</title>
+  <title>Matt’s Studio</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    html { scroll-behavior: smooth; }
+    :root {
+      --bar-height: 48px;
+      --top-offset: 24px;
+      --stack-top-margin: 200px;
+      --contact-gap: 6px;
+      --project-bottom-gap: 0px;
+      --sidebar-width: 260px;
+      --logo-width: 42px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      scroll-padding-top: 184px;
+    }
+
     body {
       font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
       background-color: #ffffff;
       color: #111111;
       line-height: 1.5;
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
     }
 
-    /* Framed Dark Hero Banner */
-    .hero-wrapper {
-      padding: 1rem;
-    }
-    .hero-box {
-      background-color: #c92222;
+    /* Fixed Left Sidebar */
+    .sidebar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: var(--sidebar-width);
+      height: 100vh;
+      background-color: #111111;
       color: #ffffff;
-      min-height: 50vh;
+      padding: 2.5rem 2rem;
       display: flex;
       flex-direction: column;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-      padding: 4rem 2rem;
+      justify-content: flex-start;
+      z-index: 200;
     }
-    .hero-title {
-      font-family: 'Archivo Black', sans-serif;
-      font-style: normal;
-      font-size: clamp(3rem, 8vw, 6.2rem);
-      letter-spacing: -0.03em;
-      line-height: 1.05;
-      margin-bottom: 1rem;
+
+    .brand {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
     }
-    .live-clock {
-      font-size: 0.9rem;
-      font-weight: 600;
-      letter-spacing: 0.01em;
+
+    .brand img {
+      width: var(--logo-width);
+      height: auto;
+      display: block;
+    }
+
+    .site-name {
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      letter-spacing: -0.02em;
       color: #ffffff;
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      margin-top: 2.5rem;
+    }
+
+    .nav-links a {
+      color: #a3a3a3;
+      text-decoration: none;
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s ease;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.is-active {
+      color: #ffffff;
+    }
+
+    /* Masks scrolling content above the top bar gap */
+    .top-gap-mask {
+      position: fixed;
+      top: 0;
+      left: var(--sidebar-width);
+      right: 0;
+      height: var(--top-offset);
+      background-color: #ffffff;
+      z-index: 80;
+      pointer-events: none;
+    }
+
+    /* Scrolling Right-Hand Main Area */
+    .main-content {
+      margin-left: var(--sidebar-width);
+      padding: 1.5rem 4rem 4rem;
+      max-width: 1100px;
+    }
+
+    /* Layout Sliders Bar */
+    .layout-controls {
+      position: sticky;
+      top: var(--top-offset);
+      z-index: 90;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 1rem;
+      padding: 1rem 1.25rem;
+      border: 1px solid #111111;
+      background-color: #fafafa;
+      font-size: 0.85rem;
+    }
+
+    .layout-controls.is-hidden {
+      display: none;
+    }
+
+    .dev-sliders-toggle {
+      position: fixed;
+      bottom: 1rem;
+      right: 1rem;
+      z-index: 120;
+      background-color: #111111;
+      color: #ffffff;
+      border: 1px solid #ffffff;
+      padding: 0.45rem 0.75rem;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.75rem;
+      font-weight: 600;
+      cursor: pointer;
+      opacity: 0.85;
+      transition: opacity 0.2s ease;
+    }
+
+    .dev-sliders-toggle:hover {
+      opacity: 1;
+    }
+
+    .slider-field {
+      display: flex;
+      flex-direction: column;
+      gap: 0.35rem;
+    }
+
+    .slider-field label {
+      display: flex;
+      justify-content: space-between;
+      font-weight: 600;
       font-variant-numeric: tabular-nums;
     }
 
-    /* 3-Column Project Gallery */
-    .projects-section {
-      padding: 1.5rem 4rem 4rem;
-      scroll-margin-top: 4rem;
+    .slider-field input[type="range"] {
+      width: 100%;
+      accent-color: #111111;
+      cursor: pointer;
     }
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 2.5rem;
+
+    /* Stacked Gallery Wrapper */
+    .gallery-stack {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      margin-top: var(--stack-top-margin);
+      margin-bottom: 6rem;
     }
-    @media (max-width: 850px) {
-      .grid { grid-template-columns: 1fr; }
-      .projects-section { padding: 1.5rem 1rem 3rem; }
+
+    .project-block {
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 0;
     }
-    .project-card {
-      display: block;
+
+    /* Title Header */
+    .project-meta {
+      position: relative;
+      z-index: 60;
+      background-color: #ffffff;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-top: 1px solid #111111;
+      border-bottom: 1px solid #111111;
+      height: var(--bar-height);
+      padding: 0 0.25rem;
       text-decoration: none;
       color: inherit;
+      will-change: transform, top;
     }
-    .project-thumb {
+
+    .project-meta-placeholder {
+      height: var(--bar-height);
+      display: none;
+    }
+
+    .project-meta.is-pinned-upward,
+    .project-meta.is-bottom-docked {
+      position: fixed;
+      right: 4rem;
+      left: calc(var(--sidebar-width) + 4rem);
+      max-width: calc(1100px - 8rem);
+    }
+
+    .project-meta h2 {
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .project-meta span {
+      font-size: 0.875rem;
+      color: #666666;
+    }
+
+    /* Horizontal Scroll-Through Gallery per Project */
+    .project-scroll-track {
+      position: relative;
+      margin-top: 0;
+      overflow: hidden;
+    }
+
+    .project-stage-placeholder {
+      display: none;
+    }
+
+    .project-horizontal-stage {
+      position: relative;
+      overflow: hidden;
       width: 100%;
-      aspect-ratio: 4 / 3;
+      aspect-ratio: 16 / 10;
+      background-color: #ffffff;
+      z-index: 30;
+    }
+
+    .project-horizontal-stage.is-pinned {
+      position: fixed;
+      right: 4rem;
+      left: calc(var(--sidebar-width) + 4rem);
+      max-width: calc(1100px - 8rem);
+    }
+
+    .project-horizontal-track {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+
+    .project-slide {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
       background-color: #f4f4f5;
       overflow: hidden;
-      margin-bottom: 0.75rem;
+      will-change: transform;
+      transition: transform 0.06s linear;
     }
-    .project-thumb img {
+
+    .project-slide a {
+      display: block;
+      width: 100%;
+      height: 100%;
+    }
+
+    .project-slide img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.35s ease;
-    }
-    .project-card:hover .project-thumb img {
-      transform: scale(1.03);
-    }
-    .project-title {
-      font-size: 1rem;
-      font-weight: 600;
-      margin-bottom: 0.25rem;
-    }
-    .project-desc {
-      font-size: 0.9rem;
-      color: #52525b;
+      transition: transform 0.4s ease;
     }
 
-    /* About Section */
+    .project-slide a:hover img {
+      transform: scale(1.015);
+    }
+
+    /* Contact Section */
     .about-section {
-      max-width: 720px;
-      margin: 2rem auto 4rem;
-      padding: 3rem 1.5rem 0;
-      border-top: 1px solid #e4e4e7;
-      text-align: center;
-      scroll-margin-top: 4rem;
+      position: relative;
+      z-index: 65;
+      background-color: #ffffff;
+      padding-top: 3rem;
+      border-top: 1px solid #111111;
+      max-width: 600px;
     }
+
     .about-section h2 {
-      font-size: 1.5rem;
-      margin-bottom: 0.75rem;
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: 1.75rem;
+      line-height: 1.2;
+      margin-bottom: var(--contact-gap);
     }
+
     .about-section p {
-      color: #3f3f46;
-      font-size: 1.05rem;
+      color: #444444;
       margin-bottom: 1.5rem;
     }
-    .btn {
-      display: inline-block;
-      padding: 0.75rem 1.5rem;
-      background: #121212;
-      color: #ffffff;
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 0.95rem;
-    }
 
-    /* Embedded Contact Form */
     .contact-form {
-      max-width: 480px;
-      margin: 1.5rem auto 0;
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
-      text-align: left;
+      gap: 1rem;
     }
+
     .contact-form input,
     .contact-form textarea {
       width: 100%;
-      padding: 0.75rem 0.9rem;
+      padding: 0.85rem;
       border: 1px solid #d4d4d8;
       font-family: inherit;
       font-size: 0.95rem;
-      color: #111111;
-      background-color: #ffffff;
-      border-radius: 0;
-      transition: border-color 0.2s;
     }
-    .contact-form input:focus,
-    .contact-form textarea:focus {
-      outline: none;
-      border-color: #111111;
-    }
-    .contact-form textarea {
-      min-height: 120px;
-      resize: vertical;
-    }
+
     .contact-form button {
-      border: none;
-      cursor: pointer;
       align-self: flex-start;
-      transition: opacity 0.2s;
+      background-color: #111111;
+      color: #ffffff;
+      border: none;
+      padding: 0.85rem 1.75rem;
+      font-weight: 600;
+      cursor: pointer;
     }
-    .contact-form button:hover {
-      opacity: 0.85;
+
+    /* Mobile / Narrow Screen Fallback */
+    @media (max-width: 768px) {
+      .sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        flex-direction: row;
+        align-items: center;
+        padding: 1.25rem 1.5rem;
+      }
+      .nav-links {
+        flex-direction: row;
+        flex-wrap: wrap;
+        margin-top: 0;
+        gap: 1rem;
+      }
+      .top-gap-mask {
+        left: 0;
+      }
+      .main-content {
+        margin-left: 0;
+        padding: 1.5rem 1.5rem 3rem;
+      }
+      .project-meta.is-pinned-upward,
+      .project-meta.is-bottom-docked,
+      .project-horizontal-stage.is-pinned {
+        left: 1.5rem;
+        right: 1.5rem;
+        max-width: none;
+      }
     }
   </style>
 </head>
 <body>
 
-  <div id="shared-header"></div>
-
-  <div class="hero-wrapper">
-    <section class="hero-box">
-      <h1 class="hero-title">Matt’s Studio</h1>
-      <div class="live-clock" id="live-clock">Saturday November 28 | 4:16:53:81 AM</div>
-    </section>
-  </div>
-
-  <section class="projects-section" id="projects">
-    <div class="grid">
-      <a href="ProjectOne.html" class="project-card">
-        <div class="project-thumb">
-          <img src="project1.jpg" alt="Project One">
-        </div>
-        <h3 class="project-title">Project One</h3>
-        <p class="project-desc">Brand identity &amp; editorial layout</p>
-      </a>
-
-      <a href="ProjectTwo.html" class="project-card">
-        <div class="project-thumb">
-          <img src="project2.jpg" alt="Project Two">
-        </div>
-        <h3 class="project-title">Project Two</h3>
-        <p class="project-desc">Poster series &amp; typography</p>
-      </a>
-
-      <a href="ProjectThree.html" class="project-card">
-        <div class="project-thumb">
-          <img src="project3.jpg" alt="Project Three">
-        </div>
-        <h3 class="project-title">Project Three</h3>
-        <p class="project-desc">Visual system &amp; packaging</p>
-      </a>
-    </div>
-  </section>
-
-  <section class="about-section" id="about">
-    <h2>About</h2>
-    <p>Hi! I'm Matt, a practising Graphic Designer currently interested in opportunities for more experience.</p>
-
-    <form action="https://api.web3forms.com/submit" method="POST" class="contact-form">
-      <input type="hidden" name="access_key" value="211bad1b-4038-4978-a1ad-7416f2a03fc7">
-      <input type="hidden" name="subject" value="New Portfolio Enquiry — Matt's Studio">
-      <input type="checkbox" name="botcheck" style="display: none;">
-
-      <input type="text" name="name" placeholder="Your Name" required>
-      <input type="email" name="email" placeholder="Your Email" required>
-      <textarea name="message" placeholder="Tell me about your project or opportunity..." required></textarea>
-
-      <button type="submit" class="btn">Send Message</button>
-    </form>
-  </section>
-
-
-
-  <div id="shared-footer"></div>
   <script src="layout.js"></script>
 
+  <main class="main-content" id="work">
+    <div class="top-gap-mask"></div>
+
+    <button type="button" id="toggleSlidersBtn" class="dev-sliders-toggle" aria-expanded="true">
+      Hide Sliders
+    </button>
+
+    <div class="layout-controls" aria-label="Layout spacing sliders">
+      <div class="slider-field">
+        <label for="barHeightSlider">
+          <span>Row Height</span>
+          <span id="barHeightValue">48px</span>
+        </label>
+        <input id="barHeightSlider" type="range" min="28" max="72" value="48" />
+      </div>
+
+      <div class="slider-field">
+        <label for="topOffsetSlider">
+          <span>Top Pin Gap</span>
+          <span id="topOffsetValue">24px</span>
+        </label>
+        <input id="topOffsetSlider" type="range" min="0" max="120" value="24" />
+      </div>
+
+      <div class="slider-field">
+        <label for="stackMarginSlider">
+          <span>Opening Gap</span>
+          <span id="stackMarginValue">300px</span>
+        </label>
+        <input id="stackMarginSlider" type="range" min="40" max="900" step="10" value="300" />
+      </div>
+
+      <div class="slider-field">
+        <label for="contactGapSlider">
+          <span>Contact Gap</span>
+          <span id="contactGapValue">6px</span>
+        </label>
+        <input id="contactGapSlider" type="range" min="0" max="40" value="6" />
+      </div>
+
+      <div class="slider-field">
+        <label for="projectBottomGapSlider">
+          <span>Project Bottom Gap</span>
+          <span id="projectBottomGapValue">0px</span>
+        </label>
+        <input id="projectBottomGapSlider" type="range" min="0" max="120" value="0" />
+      </div>
+    </div>
+
+    <section class="gallery-stack">
+
+      <!-- Cell 1: Lunar Translations (4 photos) -->
+      <div class="project-block">
+        <div class="project-meta-placeholder"></div>
+        <a href="ProjectOne.html" class="project-meta">
+          <h2>Lunar Translations</h2>
+          <span>Brand identity & editorial layout</span>
+        </a>
+        <div class="project-scroll-track">
+          <div class="project-stage-placeholder"></div>
+          <div class="project-horizontal-stage">
+            <div class="project-horizontal-track">
+              <div class="project-slide">
+                <a href="ProjectOne.html"><img src="9P3A3942.jpg" alt="Lunar Translations — Photo 1" /></a>
+              </div>
+              <div class="project-slide">
+                <a href="ProjectOne.html"><img src="9P3A3919.jpg" alt="Lunar Translations — Photo 2" /></a>
+              </div>
+              <div class="project-slide">
+                <a href="ProjectOne.html"><img src="9P3A3933.jpg" alt="Lunar Translations — Photo 3" /></a>
+              </div>
+              <div class="project-slide">
+                <a href="ProjectOne.html"><img src="9P3A3920.jpg" alt="Lunar Translations — Photo 4" /></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cell 2: Project Two (3 photos) -->
+      <div class="project-block">
+        <div class="project-meta-placeholder"></div>
+        <a href="ProjectTwo.html" class="project-meta">
+          <h2>Apex Archives</h2>
+          <span>Poster series & typography</span>
+        </a>
+        <div class="project-scroll-track">
+          <div class="project-stage-placeholder"></div>
+          <div class="project-horizontal-stage">
+            <div class="project-horizontal-track">
+              <div class="project-slide">
+                <a href="ProjectTwo.html"><img src="project2.jpg" alt="Project Two — Photo 1" /></a>
+              </div>
+              <div class="project-slide">
+                <a href="ProjectTwo.html"><img src="project2-2.jpg" alt="Project Two — Photo 2" /></a>
+              </div>
+              <div class="project-slide">
+                <a href="ProjectTwo.html"><img src="project2-3.jpg" alt="Project Two — Photo 3" /></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cell 3: Project Three (5 photos) -->
+      <div class="project-block">
+        <div class="project-meta-placeholder"></div>
+        <a href="ProjectThree.html" class="project-meta">
+          <h2>Project Three</h2>
+          <span>Visual system & packaging</span>
+        </a>
+        <div class="project-scroll-track">
+          <div class="project-stage-placeholder"></div>
+          <div class="project-horizontal-stage">
+            <div class="project-horizontal-track">
+              <div class="project-slide">
+                <a href="ProjectThree.html"><img src="project3.jpg" alt="Project Three — Photo 1" /></a>
+              </div>
+              <div class="project-slide">
+                <a href="ProjectThree.html"><img src="project3-2.jpg" alt="Project Three — Photo 2" /></a>
+              </div>
+              <div class="project-slide">
+                <a href="ProjectThree.html"><img src="project3-3.jpg" alt="Project Three — Photo 3" /></a>
+              </div>
+              <div class="project-slide">
+                <a href="ProjectThree.html"><img src="project3-4.jpg" alt="Project Three — Photo 4" /></a>
+              </div>
+              <div class="project-slide">
+                <a href="ProjectThree.html"><img src="project3-5.jpg" alt="Project Three — Photo 5" /></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cell 4: Project Four (3 photos) -->
+      <div class="project-block">
+        <div class="project-meta-placeholder"></div>
+        <a href="ProjectFour.html" class="project-meta">
+          <h2>Project Four</h2>
+          <span>Exhibition graphics & wayfinding</span>
+        </a>
+        <div class="project-scroll-track">
+          <div class="project-stage-placeholder"></div>
+          <div class="project-horizontal-stage">
+            <div class="project-horizontal-track">
+              <div class="project-slide">
+                <a href="ProjectFour.html"><img src="project4.jpg" alt="Project Four — Photo 1" /></a>
+              </div>
+              <div class="project-slide">
+                <a href="ProjectFour.html"><img src="project4-2.jpg" alt="Project Four — Photo 2" /></a>
+              </div>
+              <div class="project-slide">
+                <a href="ProjectFour.html"><img src="project4-3.jpg" alt="Project Four — Photo 3" /></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cell 5: Project Five (3 photos) -->
+      <div class="project-block">
+        <div class="project-meta-placeholder"></div>
+        <a href="ProjectFive.html" class="project-meta">
+          <h2>Project Five</h2>
+          <span>Publication & art direction</span>
+        </a>
+        <div class="project-scroll-track">
+          <div class="project-stage-placeholder"></div>
+          <div class="project-horizontal-stage">
+            <div class="project-horizontal-track">
+              <div class="project-slide">
+                <a href="ProjectFive.html"><img src="project5.jpg" alt="Project Five — Photo 1" /></a>
+              </div>
+              <div class="project-slide">
+                <a href="ProjectFive.html"><img src="project5-2.jpg" alt="Project Five — Photo 2" /></a>
+              </div>
+              <div class="project-slide">
+                <a href="ProjectFive.html"><img src="project5-3.jpg" alt="Project Five — Photo 3" /></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cell 6: Project Six (3 photos) -->
+      <div class="project-block">
+        <div class="project-meta-placeholder"></div>
+        <a href="ProjectSix.html" class="project-meta">
+          <h2>Project Six</h2>
+          <span>Identity & digital system</span>
+        </a>
+        <div class="project-scroll-track">
+          <div class="project-stage-placeholder"></div>
+          <div class="project-horizontal-stage">
+            <div class="project-horizontal-track">
+              <div class="project-slide">
+                <a href="ProjectSix.html"><img src="project6.jpg" alt="Project Six — Photo 1" /></a>
+              </div>
+              <div class="project-slide">
+                <a href="ProjectSix.html"><img src="project6-2.jpg" alt="Project Six — Photo 2" /></a>
+              </div>
+              <div class="project-slide">
+                <a href="ProjectSix.html"><img src="project6-3.jpg" alt="Project Six — Photo 3" /></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cell 7: Project Seven (3 photos) -->
+      <div class="project-block">
+        <div class="project-meta-placeholder"></div>
+        <a href="ProjectSeven.html" class="project-meta">
+          <h2>Project Seven</h2>
+          <span>Type specimen & print</span>
+        </a>
+        <div class="project-scroll-track">
+          <div class="project-stage-placeholder"></div>
+          <div class="project-horizontal-stage">
+            <div class="project-horizontal-track">
+              <div class="project-slide">
+                <a href="ProjectSeven.html"><img src="project7.jpg" alt="Project Seven — Photo 1" /></a>
+              </div>
+              <div class="project-slide">
+                <a href="ProjectSeven.html"><img src="project7-2.jpg" alt="Project Seven — Photo 2" /></a>
+              </div>
+              <div class="project-slide">
+                <a href="ProjectSeven.html"><img src="project7-3.jpg" alt="Project Seven — Photo 3" /></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Cell 8: Project Eight (3 photos) -->
+      <div class="project-block">
+        <div class="project-meta-placeholder"></div>
+        <a href="ProjectEight.html" class="project-meta">
+          <h2>Project Eight</h2>
+          <span>Campaign & spatial design</span>
+        </a>
+        <div class="project-scroll-track">
+          <div class="project-stage-placeholder"></div>
+          <div class="project-horizontal-stage">
+            <div class="project-horizontal-track">
+              <div class="project-slide">
+                <a href="ProjectEight.html"><img src="project8.jpg" alt="Project Eight — Photo 1" /></a>
+              </div>
+              <div class="project-slide">
+                <a href="ProjectEight.html"><img src="project8-2.jpg" alt="Project Eight — Photo 2" /></a>
+              </div>
+              <div class="project-slide">
+                <a href="ProjectEight.html"><img src="project8-3.jpg" alt="Project Eight — Photo 3" /></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <section class="about-section" id="contact">
+      <h2>Don't be a stranger - Get in touch!</h2>
+      <p>Get in touch.</p>
+
+      <form class="contact-form">
+        <input type="text" placeholder="Your Name*" required />
+        <input type="email" placeholder="Your Email*" required />
+        <textarea rows="4" placeholder="Tell me about your project or opportunity..." required></textarea>
+        <button type="submit">Send Message</button>
+      </form>
+    </section>
+  </main>
+
+  <script src="layout.js"></script>
   <script>
-    function updateClock() {
-      const now = new Date();
-      const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
-      const months = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
-      
-      const dayName = days[now.getDay()];
-      const monthName = months[now.getMonth()];
-      const dateNum = now.getDate();
+    (function () {
+      if ('scrollRestoration' in history) {
+        history.scrollRestoration = 'manual';
+      }
 
-      let hours = now.getHours();
-      const ampm = hours >= 12 ? 'PM' : 'AM';
-      hours = hours % 12 || 12;
+      function resetScrollToTop() {
+        window.scrollTo(0, 0);
+      }
 
-      const minutes = String(now.getMinutes()).padStart(2, '0');
-      const seconds = String(now.getSeconds()).padStart(2, '0');
-      const centiseconds = String(Math.floor(now.getMilliseconds() / 10)).padStart(2, '0');
+      resetScrollToTop();
 
-      document.getElementById('live-clock').textContent =
-        `${dayName} ${monthName} ${dateNum} | ${hours}:${minutes}:${seconds}:${centiseconds} ${ampm}`;
-    }
-    setInterval(updateClock, 30);
-    updateClock();
+      const root = document.documentElement;
+      const controls = document.querySelector('.layout-controls');
+      const blocks = Array.from(document.querySelectorAll('.project-block'));
+
+      const barHeightSlider = document.getElementById('barHeightSlider');
+      const topOffsetSlider = document.getElementById('topOffsetSlider');
+      const stackMarginSlider = document.getElementById('stackMarginSlider');
+      const contactGapSlider = document.getElementById('contactGapSlider');
+      const projectBottomGapSlider = document.getElementById('projectBottomGapSlider');
+
+      const barHeightValue = document.getElementById('barHeightValue');
+      const topOffsetValue = document.getElementById('topOffsetValue');
+      const stackMarginValue = document.getElementById('stackMarginValue');
+      const contactGapValue = document.getElementById('contactGapValue');
+      const projectBottomGapValue = document.getElementById('projectBottomGapValue');
+
+      let barHeight = Number(barHeightSlider.value);
+      let topOffset = Number(topOffsetSlider.value);
+      let stackMargin = Number(stackMarginSlider.value);
+      let projectBottomGap = Number(projectBottomGapSlider.value);
+      let ticking = false;
+
+      const items = blocks.map((block) => {
+        const slides = Array.from(block.querySelectorAll('.project-slide'));
+        slides.forEach((slide, idx) => {
+          slide.style.zIndex = String(idx + 1);
+        });
+        return {
+          block,
+          meta: block.querySelector('.project-meta'),
+          placeholder: block.querySelector('.project-meta-placeholder'),
+          track: block.querySelector('.project-scroll-track'),
+          stagePlaceholder: block.querySelector('.project-stage-placeholder'),
+          stage: block.querySelector('.project-horizontal-stage'),
+          strip: block.querySelector('.project-horizontal-track'),
+          slides
+        };
+      });
+
+      function getActiveSlotTop() {
+        const controlsVisible = controls && !controls.classList.contains('is-hidden');
+        const controlsHeight = controlsVisible ? controls.getBoundingClientRect().height : 0;
+        return Math.round(topOffset + controlsHeight + stackMargin);
+      }
+
+      function layoutHorizontalGalleries() {
+        items.forEach((item) => {
+          const count = item.slides.length;
+          const stageHeight = item.stage.getBoundingClientRect().height || 420;
+          item.stagePlaceholder.style.height = stageHeight + 'px';
+
+          if (count <= 1) {
+            item.track.style.height = 'auto';
+            item.track.style.marginBottom = projectBottomGap + 'px';
+            return;
+          }
+          const scrollPerSlide = Math.round(window.innerHeight * 0.55);
+          item.track.style.height = `${stageHeight + (count - 1) * scrollPerSlide}px`;
+          item.track.style.marginBottom = projectBottomGap + 'px';
+        });
+      }
+
+      function updateHorizontalGalleries() {
+        items.forEach((item) => {
+          const count = item.slides.length;
+          if (count <= 1) return;
+
+          const trackRect = item.track.getBoundingClientRect();
+          const stageRect = item.stage.getBoundingClientRect();
+          const maxScroll = Math.max(1, trackRect.height - stageRect.height);
+
+          const scrolled = Math.min(Math.max(stageRect.top - trackRect.top, 0), maxScroll);
+          const totalProgress = (scrolled / maxScroll) * (count - 1);
+
+          item.slides.forEach((slide, idx) => {
+            if (idx === 0) {
+              slide.style.transform = 'translate3d(0, 0, 0)';
+              return;
+            }
+            const slideLocalProgress = Math.min(Math.max(totalProgress - (idx - 1), 0), 1);
+            const offsetPercent = (1 - slideLocalProgress) * 100;
+            slide.style.transform = `translate3d(${offsetPercent}%, 0, 0)`;
+          });
+        });
+      }
+
+      function getPinnedStageTop(item, metaTop) {
+        const trackRect = item.track.getBoundingClientRect();
+        const stageHeight = item.stage.getBoundingClientRect().height || 420;
+        const desiredTop = metaTop + barHeight;
+        const maxAllowedTop = trackRect.bottom - stageHeight;
+        return Math.min(desiredTop, maxAllowedTop);
+      }
+
+      function syncStageToMeta(item, metaTop, zIndexValue) {
+        const trackRect = item.track.getBoundingClientRect();
+        const stageHeight = item.stage.getBoundingClientRect().height || 420;
+        const desiredTop = metaTop + barHeight;
+
+        if (metaTop !== null && trackRect.bottom > desiredTop) {
+          const clampedTop = getPinnedStageTop(item, metaTop);
+          const topClip = Math.max(0, desiredTop - clampedTop);
+          item.stagePlaceholder.style.display = 'block';
+          item.stage.classList.add('is-pinned');
+          item.stage.style.top = `${clampedTop}px`;
+          item.stage.style.clipPath = topClip > 0 ? `inset(${topClip}px 0 0 0)` : '';
+          item.stage.style.zIndex = String(zIndexValue);
+          return clampedTop + stageHeight;
+        }
+
+        item.stage.classList.remove('is-pinned');
+        item.stage.style.top = '';
+        item.stage.style.clipPath = '';
+        item.stage.style.zIndex = '';
+        item.stagePlaceholder.style.display = 'none';
+        return null;
+      }
+
+      function updateUpwardStack() {
+        const slotTop = getActiveSlotTop();
+
+        let activeIndex = -1;
+        items.forEach((item, index) => {
+          const isFixed =
+            item.meta.classList.contains('is-pinned-upward') ||
+            item.meta.classList.contains('is-bottom-docked');
+          const naturalRect = isFixed
+            ? item.placeholder.getBoundingClientRect()
+            : item.meta.getBoundingClientRect();
+
+          if (naturalRect.top <= slotTop) {
+            activeIndex = index;
+          }
+        });
+
+        let dockedNextTop = null;
+
+        if (activeIndex >= 0 && activeIndex + 1 < items.length) {
+          const activeItem = items[activeIndex];
+          const activeTrackRect = activeItem.track.getBoundingClientRect();
+          const activeStageHeight = activeItem.stage.getBoundingClientRect().height || 420;
+          const pinnedTop = getPinnedStageTop(activeItem, slotTop);
+          const activeStageBottom = pinnedTop + activeStageHeight;
+
+          const stageStillPresent =
+            activeStageHeight > 0 &&
+            activeStageBottom > 0 &&
+            activeTrackRect.bottom > pinnedTop;
+
+          if (stageStillPresent) {
+            const candidateTop = Math.round(activeStageBottom + projectBottomGap);
+            if (candidateTop > 0) {
+              dockedNextTop = candidateTop;
+            }
+          }
+        } else if (activeIndex === -1 && items.length > 1) {
+          const firstItem = items[0];
+          const firstStageRect = firstItem.stage.getBoundingClientRect();
+          const candidateTop = Math.round(firstStageRect.bottom + projectBottomGap);
+          if (firstStageRect.height > 0 && candidateTop > 0 && candidateTop + barHeight <= window.innerHeight) {
+            dockedNextTop = candidateTop;
+          }
+        }
+
+        let nextHeaderTop = Infinity;
+        if (activeIndex >= 0 && activeIndex + 1 < items.length) {
+          const nextItem = items[activeIndex + 1];
+          const nextNaturalRect = nextItem.placeholder.style.display === 'block'
+            ? nextItem.placeholder.getBoundingClientRect()
+            : nextItem.meta.getBoundingClientRect();
+          nextHeaderTop = dockedNextTop !== null
+            ? Math.min(dockedNextTop, nextNaturalRect.top)
+            : nextNaturalRect.top;
+        }
+
+        const effectiveSlotTop =
+          activeIndex >= 0 && nextHeaderTop < slotTop + barHeight
+            ? Math.min(slotTop, nextHeaderTop - barHeight)
+            : slotTop;
+
+        const previewAnchorIndex = activeIndex >= 0 ? activeIndex : 0;
+
+        items.forEach((item, index) => {
+          const isInUpwardStack = activeIndex >= 0 && index <= activeIndex;
+          const isDockedNext = !isInUpwardStack && dockedNextTop !== null && index === previewAnchorIndex + 1;
+
+          if (isInUpwardStack) {
+            const upwardSteps = activeIndex - index;
+            const pinnedTop = effectiveSlotTop - upwardSteps * barHeight;
+
+            item.meta.classList.remove('is-bottom-docked');
+            if (!item.meta.classList.contains('is-pinned-upward')) {
+              item.placeholder.style.display = 'block';
+              item.meta.classList.add('is-pinned-upward');
+            }
+
+            item.meta.style.top = pinnedTop + 'px';
+            item.meta.style.zIndex = String(60 + index);
+
+            if (index === activeIndex) {
+              syncStageToMeta(item, effectiveSlotTop, 30);
+            } else {
+              item.stage.classList.remove('is-pinned');
+              item.stage.style.top = '';
+              item.stage.style.clipPath = '';
+              item.stage.style.zIndex = '';
+              item.stagePlaceholder.style.display = 'none';
+            }
+          } else if (isDockedNext) {
+            item.meta.classList.remove('is-pinned-upward');
+            if (!item.meta.classList.contains('is-bottom-docked')) {
+              item.placeholder.style.display = 'block';
+              item.meta.classList.add('is-bottom-docked');
+            }
+
+            item.meta.style.top = dockedNextTop + 'px';
+            item.meta.style.zIndex = String(65 + index);
+
+            syncStageToMeta(item, dockedNextTop, 32 + index);
+          } else {
+            item.meta.classList.remove('is-pinned-upward');
+            item.meta.classList.remove('is-bottom-docked');
+            item.meta.style.top = '';
+            item.meta.style.zIndex = '';
+            item.placeholder.style.display = 'none';
+
+            item.stage.classList.remove('is-pinned');
+            item.stage.style.top = '';
+            item.stage.style.clipPath = '';
+            item.stage.style.zIndex = '';
+            item.stagePlaceholder.style.display = 'none';
+          }
+        });
+      }
+
+      function runLayoutPass() {
+        layoutHorizontalGalleries();
+        updateUpwardStack();
+        updateHorizontalGalleries();
+      }
+
+      function syncLinkedControls() {
+        barHeight = Number(barHeightSlider.value);
+        topOffset = Number(topOffsetSlider.value);
+        stackMargin = Number(stackMarginSlider.value);
+        projectBottomGap = Number(projectBottomGapSlider.value);
+        const contactGap = Number(contactGapSlider.value);
+
+        root.style.setProperty('--bar-height', barHeight + 'px');
+        root.style.setProperty('--top-offset', topOffset + 'px');
+        root.style.setProperty('--stack-top-margin', stackMargin + 'px');
+        root.style.setProperty('--contact-gap', contactGap + 'px');
+        root.style.setProperty('--project-bottom-gap', projectBottomGap + 'px');
+
+        barHeightValue.textContent = barHeight + 'px';
+        topOffsetValue.textContent = topOffset + 'px';
+        stackMarginValue.textContent = stackMargin + 'px';
+        contactGapValue.textContent = contactGap + 'px';
+        projectBottomGapValue.textContent = projectBottomGap + 'px';
+
+        runLayoutPass();
+        requestAnimationFrame(runLayoutPass);
+      }
+
+      const toggleSlidersBtn = document.getElementById('toggleSlidersBtn');
+      const SLIDER_STORAGE_KEY = 'matts_studio_hide_sliders';
+
+      function setSlidersHidden(hidden, persist = true) {
+        if (!controls || !toggleSlidersBtn) return;
+        controls.classList.toggle('is-hidden', hidden);
+        toggleSlidersBtn.textContent = hidden ? 'Show Sliders' : 'Hide Sliders';
+        toggleSlidersBtn.setAttribute('aria-expanded', String(!hidden));
+        if (persist) {
+          try {
+            localStorage.setItem(SLIDER_STORAGE_KEY, hidden ? '1' : '0');
+          } catch (_) {}
+        }
+        runLayoutPass();
+        requestAnimationFrame(runLayoutPass);
+      }
+
+      if (toggleSlidersBtn) {
+        toggleSlidersBtn.addEventListener('click', () => {
+          const currentlyHidden = controls.classList.contains('is-hidden');
+          setSlidersHidden(!currentlyHidden, true);
+        });
+      }
+
+      document.addEventListener('keydown', (event) => {
+        const tag = (event.target && event.target.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || event.target.isContentEditable) return;
+        if (event.key.toLowerCase() === 'h' && !event.metaKey && !event.ctrlKey && !event.altKey) {
+          const currentlyHidden = controls.classList.contains('is-hidden');
+          setSlidersHidden(!currentlyHidden, true);
+        }
+      });
+
+      function onScrollOrResize() {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(() => {
+            updateUpwardStack();
+            updateHorizontalGalleries();
+            ticking = false;
+          });
+        }
+      }
+
+      barHeightSlider.addEventListener('input', syncLinkedControls);
+      topOffsetSlider.addEventListener('input', syncLinkedControls);
+      stackMarginSlider.addEventListener('input', syncLinkedControls);
+      contactGapSlider.addEventListener('input', syncLinkedControls);
+      projectBottomGapSlider.addEventListener('input', syncLinkedControls);
+
+      window.addEventListener('scroll', onScrollOrResize, { passive: true });
+      window.addEventListener('resize', () => {
+        layoutHorizontalGalleries();
+        onScrollOrResize();
+      }, { passive: true });
+      window.addEventListener('pageshow', (event) => {
+        if (event.persisted) {
+          resetScrollToTop();
+          syncLinkedControls();
+        }
+      });
+      window.addEventListener('load', () => {
+        resetScrollToTop();
+        syncLinkedControls();
+      });
+
+      document.querySelectorAll('.project-slide img').forEach((img) => {
+        img.addEventListener('load', syncLinkedControls, { once: true });
+        img.addEventListener('error', syncLinkedControls, { once: true });
+      });
+
+      try {
+        if (localStorage.getItem(SLIDER_STORAGE_KEY) === '1') {
+          controls.classList.add('is-hidden');
+          if (toggleSlidersBtn) {
+            toggleSlidersBtn.textContent = 'Show Sliders';
+            toggleSlidersBtn.setAttribute('aria-expanded', 'false');
+          }
+        }
+      } catch (_) {}
+
+      syncLinkedControls();
+    })();
   </script>
 
 </body>
