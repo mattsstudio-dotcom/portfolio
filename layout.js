@@ -144,7 +144,7 @@
             <a href="index.html" class="site-name">Matt’s Studio</a>
             <a href="About.html" class="sidebar-description-link">
               <p class="sidebar-description">
-                Hi! I’m Matt, a practising Graphic Designer currently interested in opportunities for more experience.
+                Hi! I’m Matt, a practising Graphic Designer currently interested in opportunities for more experience... &rarr;
               </p>
             </a>
           </div>
