@@ -150,11 +150,11 @@
           </div>
 
           <nav class="nav-links" aria-label="Primary Navigation">
-            <a href="index.html#work">Projects</a>
+            <a href="index.html">Projects</a>
             <a href="ProjectOne.html">Lunar Translations</a>
             <a href="ProjectTwo.html">Apex Archives</a>
-            <a href="ProjectThree.html">Project Three</a>
-            <a href="ProjectFour.html">Project Four</a>
+            <a href="ProjectThree.html">Chasers</a>
+            <a href="ProjectFour.html">Apex Predators</a>
             <a href="About.html">About</a>
             <a href="index.html#contact">Contact</a>
           </nav>
