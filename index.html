@@ -124,7 +124,7 @@
     .layout-controls {
       position: sticky;
       top: var(--top-offset);
-      z-index: 90;
+      z-index: 200;
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
       gap: 1rem;
@@ -186,6 +186,37 @@
       margin-top: var(--stack-top-margin);
       margin-bottom: 6rem;
     }
+  
+    .hero-intro {
+      position: sticky;
+      top: 25px;
+      z-index: 100;
+      width: 100%;
+      background-color: #ffffff;
+      padding-top: 2rem;
+      padding-bottom: 20px;
+      border-bottom: 0px solid #e4e4e7;
+    }
+    
+    .hero-intro h1 {
+      max-width: 720px;
+      font-family: 'Instrument Sans', sans-serif;
+      font-size: clamp(1.75rem, 3.2vw, 2.5rem);
+      font-weight: 700;
+      line-height: 1.15;
+      letter-spacing: -0.02em;
+      color: #111111;
+    }
+
+    .hero-intro a {
+      text-decoration: none;
+      color: inherit;
+      display: inline-block;
+   }
+
+   .hero-intro a h1 {
+      color: #111111;
+   }
 
     .project-block {
       display: flex;
@@ -380,6 +411,7 @@
 
   <script src="layout.js"></script>
 
+  
   <main class="main-content" id="work">
     <div class="top-gap-mask"></div>
 
@@ -407,9 +439,9 @@
       <div class="slider-field">
         <label for="stackMarginSlider">
           <span>Opening Gap</span>
-          <span id="stackMarginValue">280px</span>
+          <span id="stackMarginValue">200x</span>
         </label>
-        <input id="stackMarginSlider" type="range" min="40" max="900" step="10" value="280" />
+        <input id="stackMarginSlider" type="range" min="40" max="900" step="10" value="200" />
       </div>
 
       <div class="slider-field">
@@ -429,12 +461,18 @@
       </div>
     </div>
 
+    <section class="hero-intro" aria-label="Intro">
+      <a href="About.html">
+        <h1>Hi! I’m Matt, a practising Graphic Designer...</h1> 
+      </a>
+         </section>
+
     <section class="gallery-stack">
 
       <!-- Cell 1: Lunar Translations (4 photos) -->
       <div class="project-block">
         <div class="project-meta-placeholder"></div>
-        <a href="Pages/ProjectOne.html" class="project-meta">
+        <a href="Projects/ProjectOne.html" class="project-meta">
           <h2>Lunar Translations</h2>
           <span>Brand identity & editorial layout</span>
         </a>
@@ -443,16 +481,16 @@
           <div class="project-horizontal-stage">
             <div class="project-horizontal-track">
               <div class="project-slide">
-                <a href="Pages/ProjectOne.html"><img src="Images/9P3A3942.jpg" alt="Lunar Translations — Photo 1" /></a>
+                <a href="Projects/ProjectOne.html"><img src="Images/9P3A3942.jpg" alt="Lunar Translations — Photo 1" /></a>
               </div>
               <div class="project-slide">
-                <a href="Pages/ProjectOne.html"><img src="Images/9P3A3919.jpg" alt="Lunar Translations — Photo 2" /></a>
+                <a href="Projects/ProjectOne.html"><img src="Images/9P3A3919.jpg" alt="Lunar Translations — Photo 2" /></a>
               </div>
               <div class="project-slide">
-                <a href="Pages/ProjectOne.html"><img src="Images/9P3A3933.jpg" alt="Lunar Translations — Photo 3" /></a>
+                <a href="Projects/ProjectOne.html"><img src="Images/9P3A3933.jpg" alt="Lunar Translations — Photo 3" /></a>
               </div>
               <div class="project-slide">
-                <a href="Pages/ProjectOne.html"><img src="Images/9P3A3920.jpg" alt="Lunar Translations — Photo 4" /></a>
+                <a href="Projects/ProjectOne.html"><img src="Images/9P3A3920.jpg" alt="Lunar Translations — Photo 4" /></a>
               </div>
             </div>
           </div>
@@ -462,7 +500,7 @@
       <!-- Cell 2: Project Two (3 photos) -->
       <div class="project-block">
         <div class="project-meta-placeholder"></div>
-        <a href="Pages/ProjectTwo.html" class="project-meta">
+        <a href="Projects/ProjectTwo.html" class="project-meta">
           <h2>Apex Archives</h2>
           <span>Brand Identity & Archive</span>
         </a>
@@ -471,13 +509,13 @@
           <div class="project-horizontal-stage">
             <div class="project-horizontal-track">
               <div class="project-slide">
-                <a href="Pages/ProjectTwo.html"><img src="Images/Apex Archives.jpg" alt="Project Two — Photo 1" /></a>
+                <a href="Projects/ProjectTwo.html"><img src="Images/Apex Archives.jpg" alt="Project Two — Photo 1" /></a>
               </div>
               <div class="project-slide">
-                <a href="Pages/ProjectTwo.html"><img src="Images/Gulf Porsche 917k.png" alt="Project Two — Photo 2" /></a>
+                <a href="Projects/ProjectTwo.html"><img src="Images/Gulf Porsche 917k.png" alt="Project Two — Photo 2" /></a>
               </div>
               <div class="project-slide">
-                <a href="Pages/ProjectTwo.html"><img src="Images/Gulf Porsche 917k-03.png" alt="Project Two — Photo 3" /></a>
+                <a href="Projects/ProjectTwo.html"><img src="Images/Gulf Porsche 917k-03.png" alt="Project Two — Photo 3" /></a>
               </div>
             </div>
           </div>
@@ -487,7 +525,7 @@
       <!-- Cell 3: Project Three (5 photos) -->
       <div class="project-block">
         <div class="project-meta-placeholder"></div>
-        <a href="Pages/ProjectThree.html" class="project-meta">
+        <a href="Projects/ProjectThree.html" class="project-meta">
           <h2>Chasers</h2>
           <span>Visual system & packaging</span>
         </a>
@@ -496,19 +534,19 @@
           <div class="project-horizontal-stage">
             <div class="project-horizontal-track">
               <div class="project-slide">
-                <a href="Pages/ProjectThree.html"><img src="project3.jpg" alt="Project Three — Photo 1" /></a>
+                <a href="Projects/ProjectThree.html"><img src="project3.jpg" alt="Project Three — Photo 1" /></a>
               </div>
               <div class="project-slide">
-                <a href="Pages/ProjectThree.html"><img src="project3-2.jpg" alt="Project Three — Photo 2" /></a>
+                <a href="Projects/ProjectThree.html"><img src="project3-2.jpg" alt="Project Three — Photo 2" /></a>
               </div>
               <div class="project-slide">
-                <a href="Pages/ProjectThree.html"><img src="project3-3.jpg" alt="Project Three — Photo 3" /></a>
+                <a href="Projects/ProjectThree.html"><img src="project3-3.jpg" alt="Project Three — Photo 3" /></a>
               </div>
               <div class="project-slide">
-                <a href="Pages/ProjectThree.html"><img src="project3-4.jpg" alt="Project Three — Photo 4" /></a>
+                <a href="Projects/ProjectThree.html"><img src="project3-4.jpg" alt="Project Three — Photo 4" /></a>
               </div>
               <div class="project-slide">
-                <a href="Pages/ProjectThree.html"><img src="project3-5.jpg" alt="Project Three — Photo 5" /></a>
+                <a href="Projects/ProjectThree.html"><img src="project3-5.jpg" alt="Project Three — Photo 5" /></a>
               </div>
             </div>
           </div>
@@ -518,7 +556,7 @@
       <!-- Cell 4: Project Four (3 photos) -->
       <div class="project-block">
         <div class="project-meta-placeholder"></div>
-        <a href="Pages/ProjectFour.html" class="project-meta">
+        <a href="Projects/ProjectFour.html" class="project-meta">
           <h2>Apex Predators</h2>
           <span>Exhibition graphics & wayfinding</span>
         </a>
@@ -527,13 +565,13 @@
           <div class="project-horizontal-stage">
             <div class="project-horizontal-track">
               <div class="project-slide">
-                <a href="Pages/ProjectFour.html"><img src="project4.jpg" alt="Project Four — Photo 1" /></a>
+                <a href="Projects/ProjectFour.html"><img src="project4.jpg" alt="Project Four — Photo 1" /></a>
               </div>
               <div class="project-slide">
-                <a href="Pages/ProjectFour.html"><img src="project4-2.jpg" alt="Project Four — Photo 2" /></a>
+                <a href="Projects/ProjectFour.html"><img src="project4-2.jpg" alt="Project Four — Photo 2" /></a>
               </div>
               <div class="project-slide">
-                <a href="Pages/ProjectFour.html"><img src="project4-3.jpg" alt="Project Four — Photo 3" /></a>
+                <a href="Projects/ProjectFour.html"><img src="project4-3.jpg" alt="Project Four — Photo 3" /></a>
               </div>
             </div>
           </div>
@@ -543,7 +581,7 @@
       <!-- Cell 5: Project Five (3 photos) -->
       <div class="project-block">
         <div class="project-meta-placeholder"></div>
-        <a href="Pages/ProjectFive.html" class="project-meta">
+        <a href="Projects/ProjectFive.html" class="project-meta">
           <h2>Project Five</h2>
           <span>Publication & art direction</span>
         </a>
@@ -552,13 +590,13 @@
           <div class="project-horizontal-stage">
             <div class="project-horizontal-track">
               <div class="project-slide">
-                <a href="Pages/ProjectFive.html"><img src="project5.jpg" alt="Project Five — Photo 1" /></a>
+                <a href="Projects/ProjectFive.html"><img src="project5.jpg" alt="Project Five — Photo 1" /></a>
               </div>
               <div class="project-slide">
-                <a href="Pages/ProjectFive.html"><img src="project5-2.jpg" alt="Project Five — Photo 2" /></a>
+                <a href="Projects/ProjectFive.html"><img src="project5-2.jpg" alt="Project Five — Photo 2" /></a>
               </div>
               <div class="project-slide">
-                <a href="Pages/ProjectFive.html"><img src="project5-3.jpg" alt="Project Five — Photo 3" /></a>
+                <a href="Projects/ProjectFive.html"><img src="project5-3.jpg" alt="Project Five — Photo 3" /></a>
               </div>
             </div>
           </div>
@@ -568,7 +606,7 @@
       <!-- Cell 6: Project Six (3 photos) -->
       <div class="project-block">
         <div class="project-meta-placeholder"></div>
-        <a href="Pages/ProjectSix.html" class="project-meta">
+        <a href="Projects/ProjectSix.html" class="project-meta">
           <h2>Project Six</h2>
           <span>Identity & digital system</span>
         </a>
@@ -577,13 +615,13 @@
           <div class="project-horizontal-stage">
             <div class="project-horizontal-track">
               <div class="project-slide">
-                <a href="Pages/ProjectSix.html"><img src="project6.jpg" alt="Project Six — Photo 1" /></a>
+                <a href="Projects/ProjectSix.html"><img src="project6.jpg" alt="Project Six — Photo 1" /></a>
               </div>
               <div class="project-slide">
-                <a href="Pages/ProjectSix.html"><img src="project6-2.jpg" alt="Project Six — Photo 2" /></a>
+                <a href="Projects/ProjectSix.html"><img src="project6-2.jpg" alt="Project Six — Photo 2" /></a>
               </div>
               <div class="project-slide">
-                <a href="Pages/ProjectSix.html"><img src="project6-3.jpg" alt="Project Six — Photo 3" /></a>
+                <a href="Projects/ProjectSix.html"><img src="project6-3.jpg" alt="Project Six — Photo 3" /></a>
               </div>
             </div>
           </div>
@@ -593,7 +631,7 @@
       <!-- Cell 7: Project Seven (3 photos) -->
       <div class="project-block">
         <div class="project-meta-placeholder"></div>
-        <a href="Pages/ProjectSeven.html" class="project-meta">
+        <a href="Projects/ProjectSeven.html" class="project-meta">
           <h2>Project Seven</h2>
           <span>Type specimen & print</span>
         </a>
@@ -602,13 +640,13 @@
           <div class="project-horizontal-stage">
             <div class="project-horizontal-track">
               <div class="project-slide">
-                <a href="Pages/ProjectSeven.html"><img src="project7.jpg" alt="Project Seven — Photo 1" /></a>
+                <a href="Projects/ProjectSeven.html"><img src="project7.jpg" alt="Project Seven — Photo 1" /></a>
               </div>
               <div class="project-slide">
-                <a href="Pages/ProjectSeven.html"><img src="project7-2.jpg" alt="Project Seven — Photo 2" /></a>
+                <a href="Projects/ProjectSeven.html"><img src="project7-2.jpg" alt="Project Seven — Photo 2" /></a>
               </div>
               <div class="project-slide">
-                <a href="Pages/ProjectSeven.html"><img src="project7-3.jpg" alt="Project Seven — Photo 3" /></a>
+                <a href="Projects/ProjectSeven.html"><img src="project7-3.jpg" alt="Project Seven — Photo 3" /></a>
               </div>
             </div>
           </div>
@@ -618,7 +656,7 @@
       <!-- Cell 8: Project Eight (3 photos) -->
       <div class="project-block">
         <div class="project-meta-placeholder"></div>
-        <a href="Pages/ProjectEight.html" class="project-meta">
+        <a href="Projects/ProjectEight.html" class="project-meta">
           <h2>Project Eight</h2>
           <span>Campaign & spatial design</span>
         </a>
@@ -627,13 +665,13 @@
           <div class="project-horizontal-stage">
             <div class="project-horizontal-track">
               <div class="project-slide">
-                <a href="Pages/ProjectEight.html"><img src="project8.jpg" alt="Project Eight — Photo 1" /></a>
+                <a href="Projects/ProjectEight.html"><img src="project8.jpg" alt="Project Eight — Photo 1" /></a>
               </div>
               <div class="project-slide">
-                <a href="Pages/ProjectEight.html"><img src="project8-2.jpg" alt="Project Eight — Photo 2" /></a>
+                <a href="Projects/ProjectEight.html"><img src="project8-2.jpg" alt="Project Eight — Photo 2" /></a>
               </div>
               <div class="project-slide">
-                <a href="Pages/ProjectEight.html"><img src="project8-3.jpg" alt="Project Eight — Photo 3" /></a>
+                <a href="Projects/ProjectEight.html"><img src="project8-3.jpg" alt="Project Eight — Photo 3" /></a>
               </div>
             </div>
           </div>

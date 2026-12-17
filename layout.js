@@ -132,9 +132,9 @@
   function injectSidebar() {
     injectSharedStyles();
   
-    // Check if the current page is inside the Pages subfolder
-    const inPagesFolder = window.location.pathname.includes('/Pages/');
-    const basePath = inPagesFolder ? '../' : '';
+    // Check if the current page is inside the Projects subfolder
+    const inProjectsFolder = window.location.pathname.includes('/Projects/');
+    const basePath = inProjectsFolder ? '../' : '';
   
     if (!document.querySelector('.sidebar')) {
       const sidebar = document.createElement('aside');
@@ -154,10 +154,10 @@
           </div>
           <nav class="nav-links" aria-label="Primary Navigation">
             <a href="${basePath}index.html">Projects</a>
-            <a href="${basePath}Pages/ProjectOne.html">Lunar Translations</a>
-            <a href="${basePath}Pages/ProjectTwo.html">Apex Archives</a>
-            <a href="${basePath}Pages/ProjectThree.html">Chasers</a>
-            <a href="${basePath}Pages/ProjectFour.html">Apex Predators</a>
+            <a href="${basePath}Projects/ProjectOne.html">Lunar Translations</a>
+            <a href="${basePath}Projects/ProjectTwo.html">Apex Archives</a>
+            <a href="${basePath}Projects/ProjectThree.html">Chasers</a>
+            <a href="${basePath}Projects/ProjectFour.html">Apex Predators</a>
             <a href="${basePath}About.html">About</a>
             <a href="${basePath}index.html#contact">Contact</a>
           </nav>
