@@ -139,7 +139,7 @@
         <div>
           <div class="brand">
             <a href="index.html">
-              <img src="M LOGO WHITE.png" alt="Matt's Studio Logo" width="48" height="48" decoding="async" />
+              <img src="Images/M LOGO WHITE.png" alt="Matt's Studio Logo" width="48" height="48" decoding="async" />
             </a>
             <a href="index.html" class="site-name">Matt’s Studio</a>
             <a href="About.html" class="sidebar-description-link">
