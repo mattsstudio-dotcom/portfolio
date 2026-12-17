@@ -131,36 +131,38 @@
 
   function injectSidebar() {
     injectSharedStyles();
-
+  
+    // Check if the current page is inside the Pages subfolder
+    const inPagesFolder = window.location.pathname.includes('/Pages/');
+    const basePath = inPagesFolder ? '../' : '';
+  
     if (!document.querySelector('.sidebar')) {
       const sidebar = document.createElement('aside');
       sidebar.className = 'sidebar';
       sidebar.innerHTML = `
         <div>
           <div class="brand">
-            <a href="index.html">
-              <img src="Images/M LOGO WHITE.png" alt="Matt's Studio Logo" width="48" height="48" decoding="async" />
+            <a href="${basePath}index.html">
+              <img src="${basePath}Images/M LOGO WHITE.png" alt="Matt's Studio Logo" width="48" height="48" decoding="async" />
             </a>
-            <a href="index.html" class="site-name">Matt’s Studio</a>
-            <a href="About.html" class="sidebar-description-link">
+            <a href="${basePath}index.html" class="site-name">Matt’s Studio</a>
+            <a href="${basePath}About.html" class="sidebar-description-link">
               <p class="sidebar-description">
                 Hi! I’m Matt, a practising Graphic Designer currently interested in opportunities for more experience... &rarr;
               </p>
             </a>
           </div>
-
           <nav class="nav-links" aria-label="Primary Navigation">
-            <a href="index.html">Projects</a>
-            <a href="ProjectOne.html">Lunar Translations</a>
-            <a href="ProjectTwo.html">Apex Archives</a>
-            <a href="ProjectThree.html">Chasers</a>
-            <a href="ProjectFour.html">Apex Predators</a>
-            <a href="About.html">About</a>
-            <a href="index.html#contact">Contact</a>
+            <a href="${basePath}index.html">Projects</a>
+            <a href="${basePath}Pages/ProjectOne.html">Lunar Translations</a>
+            <a href="${basePath}Pages/ProjectTwo.html">Apex Archives</a>
+            <a href="${basePath}Pages/ProjectThree.html">Chasers</a>
+            <a href="${basePath}Pages/ProjectFour.html">Apex Predators</a>
+            <a href="${basePath}About.html">About</a>
+            <a href="${basePath}index.html#contact">Contact</a>
           </nav>
         </div>
       `;
-
       document.body.prepend(sidebar);
     }
 
