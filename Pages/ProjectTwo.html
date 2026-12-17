@@ -4,9 +4,11 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Project Two — Matt's Studio</title>
+  <link rel="icon" type="image/png" href="../Images/M LOGO WHITE.png" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Instrument+Sans:wght@600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
@@ -55,11 +57,26 @@
       flex-direction: column;
       gap: 2rem;
     }
-    .project-gallery img {
+    .project-media-row {
+      display: flex;
+      align-items: flex-start;
+      gap: 2rem;
+    }
+    .project-gallery img,
+    .project-gallery video {
       width: 100%;
       height: auto;
       display: block;
       background-color: #f4f4f5;
+    }
+    .project-media-row video {
+      flex: 0 0 50%;
+      max-width: 50%;
+      min-width: 0;
+    }
+    .project-media-caption {
+      flex: 1;
+      min-width: 0;
     }
 
     /* Mobile / Narrow Screen Fallback */
@@ -81,6 +98,14 @@
       .project-detail {
         margin-left: 0;
         padding: 2rem 1.5rem 3rem;
+        gap: 1rem;
+      }
+      .project-media-row {
+        flex-direction: column;
+      }
+      .project-media-row video {
+        flex: none;
+        max-width: 100%;
       }
     }
   </style>
@@ -93,7 +118,7 @@
     <a href="../index.html#work" class="back-link">&larr; Back to Projects</a>
 
     <header class="project-header">
-      <h1>Project Two</h1>
+      <h1>Apex Archives</h1>
       <p class="project-meta">Poster series &amp; typography &bull; 2026</p>
       <p class="project-overview">
         Add your project brief, design process, and outcome notes here. Swap out the images below with high-res visuals from your project.
@@ -101,7 +126,14 @@
     </header>
 
     <div class="project-gallery">
-      <img src="../Images/project2.jpg" alt="Project Two Hero Visual">
+      <div class="project-media-row">
+        <video autoplay loop muted playsinline>
+          <source src="../Images/Apex Archives Dark.mp4" type="video/mp4" />
+        </video>
+        <div class="project-media-caption">
+          <p>Description</p>
+        </div>
+      </div>
       <!-- Add more images for this project below -->
       <!-- <img src="../Images/project2-detail1.jpg" alt="Project Two Detail"> -->
     </div>
